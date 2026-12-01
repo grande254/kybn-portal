@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/usr/bin/php8.5",
+                "/home/grande254/projects/kybn_portal/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

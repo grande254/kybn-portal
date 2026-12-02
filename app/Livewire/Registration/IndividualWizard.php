@@ -75,7 +75,13 @@ class IndividualWizard extends Component
                     'consent_given' => true,
                     'whatsapp_opt_in' => $data['whatsapp_opt_in'],
                     'biodiversity_experience' => $data['biodiversity_experience'] ?? null,
+                    'education_level' => $data['education_level'] ?? null,
+                    'preferred_communication' => $data['preferred_communication'] ?? null,
+                    'referral_source' => $data['referral_source'] ?? null,
+                    'motivation' => $data['motivation'] ?? null,
+                    'background' => $data['background'] ?? null,
                     'volunteer_areas' => $data['volunteer_areas'] ?? [],
+                    'platforms_used' => $data['platforms_used'] ?? [],
                     'membership_category' => $this->form->calculateCategory(),
                     'source' => RegistrationSource::PublicRegistration,
                 ]);

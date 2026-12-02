@@ -32,6 +32,14 @@ class ImportGoogleFormData extends Command
         'date_of_birth' => ['dateofbirth', 'date_of_birth', 'dob', 'birthdate', 'birth_date'],
         'county' => ['county', 'countyofresidence', 'county_of_residence'],
         'gender' => ['gender', 'sex'],
+        'education_level' => ['educationlevel', 'highesteducation', 'levelofeducation', 'highestlevelofeducation'],
+        'biodiversity_experience' => ['biodiversityexperience', 'experienceinbiodiversity'],
+        'preferred_communication' => ['preferredcommunication', 'preferredmethodofcommunication', 'communicationpreference'],
+        'referral_source' => ['referralsource', 'howdidyouhearaboutus', 'howdidyouhearaboutkybn'],
+        'motivation' => ['motivation', 'whydoyouwanttojoin', 'reasonforjoining'],
+        'background' => ['background', 'tellusaboutyourbackground', 'briefbackground'],
+        'volunteer_areas' => ['volunteerareas', 'areasofvolunteerinterest', 'areasinterestedinvolunteering'],
+        'platforms_used' => ['platformsused', 'socialmediaplatforms', 'platformsusedmost'],
     ];
 
     public function handle(): int
@@ -110,6 +118,14 @@ class ImportGoogleFormData extends Command
                     'phone' => $this->value($data, 'phone'),
                     'date_of_birth' => $dob,
                     'gender' => $this->value($data, 'gender'),
+                    'education_level' => $this->value($data, 'education_level'),
+                    'biodiversity_experience' => $this->value($data, 'biodiversity_experience'),
+                    'preferred_communication' => $this->value($data, 'preferred_communication'),
+                    'referral_source' => $this->value($data, 'referral_source'),
+                    'motivation' => $this->value($data, 'motivation'),
+                    'background' => $this->value($data, 'background'),
+                    'volunteer_areas' => $this->listValue($this->value($data, 'volunteer_areas')),
+                    'platforms_used' => $this->listValue($this->value($data, 'platforms_used')),
                     'county_id' => $countyId,
                     'membership_category' => $category,
                     'consent_given' => true,
@@ -182,6 +198,24 @@ class ImportGoogleFormData extends Command
         }
 
         return null;
+    }
+
+    /** @return array<int, string> */
+    private function listValue(?string $value): array
+    {
+        if (blank($value)) {
+            return [];
+        }
+
+        $decoded = json_decode($value, true);
+        if (is_array($decoded)) {
+            return array_values(array_filter(array_map(
+                static fn (mixed $item): string => is_scalar($item) ? trim((string) $item) : '',
+                $decoded,
+            )));
+        }
+
+        return array_values(array_filter(array_map('trim', preg_split('/[,;|]/', $value) ?: [])));
     }
 
     private function normalizeCounty(?string $name): string

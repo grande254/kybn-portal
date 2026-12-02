@@ -46,6 +46,14 @@ beforeEach(function () {
         'county_id' => $county->id,
         'gender' => 'female',
         'affiliation_type' => 'none',
+        'education_level' => 'undergraduate',
+        'biodiversity_experience' => 'beginner',
+        'preferred_communication' => 'whatsapp',
+        'referral_source' => 'friend',
+        'motivation' => 'I want to support local conservation.',
+        'background' => 'I volunteer in my community.',
+        'volunteer_areas' => ['Conservation'],
+        'platforms_used' => ['WhatsApp', 'Instagram'],
         'consent_given' => true,
         'turnstile' => 'test-token',
     ];
@@ -61,7 +69,16 @@ it('submits valid individual data', function () {
         ->assertHasNoErrors()
         ->assertRedirect('/register/success');
 
-    expect(Member::where('email', 'jane@example.com')->exists())->toBeTrue();
+    $member = Member::where('email', 'jane@example.com')->sole();
+
+    expect($member->education_level)->toBe('undergraduate')
+        ->and($member->biodiversity_experience)->toBe('beginner')
+        ->and($member->preferred_communication)->toBe('whatsapp')
+        ->and($member->referral_source)->toBe('friend')
+        ->and($member->motivation)->toBe('I want to support local conservation.')
+        ->and($member->background)->toBe('I volunteer in my community.')
+        ->and($member->volunteer_areas)->toBe(['Conservation'])
+        ->and($member->platforms_used)->toBe(['WhatsApp', 'Instagram']);
 });
 
 it('rejects submission without consent', function () {

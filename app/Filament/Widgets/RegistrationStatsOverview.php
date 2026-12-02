@@ -30,13 +30,25 @@ class RegistrationStatsOverview extends BaseWidget
 
         return [
             Stat::make('Total Applications', Member::query()->count() + Organization::query()->count())
-                ->description('All time registrations')->icon('heroicon-o-document-text')->color('info'),
+                ->description('All time registrations')
+                ->icon('heroicon-o-document-text')
+                ->color('info')
+                ->extraAttributes(['class' => 'bg-[#0277BD] [&_.fi-wi-stats-overview-stat-label]:!text-white [&_.fi-wi-stats-overview-stat-value]:!text-white [&_.fi-wi-stats-overview-stat-placeholder]:!text-white [&_.fi-wi-stats-overview-stat-description]:!text-white [&_.fi-icon]:!text-white']),
             Stat::make('Confirmed Members', Member::query()->where('status', MemberStatus::Approved)->count())
-                ->description('Active network')->icon('heroicon-o-check-badge')->color('success'),
+                ->description('Active network')
+                ->icon('heroicon-o-check-badge')
+                ->color('success')
+                ->extraAttributes(['class' => 'bg-[#4CAF50] [&_.fi-wi-stats-overview-stat-label]:!text-white [&_.fi-wi-stats-overview-stat-value]:!text-white [&_.fi-wi-stats-overview-stat-placeholder]:!text-white [&_.fi-wi-stats-overview-stat-description]:!text-white [&_.fi-icon]:!text-white']),
             Stat::make('Counties Represented', $countiesRepresented)
-                ->description('Geographic reach')->icon('heroicon-o-map')->color('primary'),
+                ->description('Geographic reach')
+                ->icon('heroicon-o-map')
+                ->color('primary')
+                ->extraAttributes(['class' => 'bg-[#FBC02D] [&_.fi-wi-stats-overview-stat-label]:!text-slate-900 [&_.fi-wi-stats-overview-stat-value]:!text-slate-900 [&_.fi-wi-stats-overview-stat-placeholder]:!text-slate-900 [&_.fi-wi-stats-overview-stat-description]:!text-slate-900 [&_.fi-icon]:!text-slate-900']),
             Stat::make('Pending Actions', Member::query()->where('status', MemberStatus::Pending)->count() + Organization::query()->where('status', MemberStatus::Pending)->count())
-                ->description('Needs review')->icon('heroicon-o-clock')->color('warning'),
+                ->description('Needs review')
+                ->icon('heroicon-o-clock')
+                ->color('warning')
+                ->extraAttributes(['class' => 'bg-[#D32F2F] [&_.fi-wi-stats-overview-stat-label]:!text-white [&_.fi-wi-stats-overview-stat-value]:!text-white [&_.fi-wi-stats-overview-stat-placeholder]:!text-white [&_.fi-wi-stats-overview-stat-description]:!text-white [&_.fi-icon]:!text-white']),
         ];
     }
 }

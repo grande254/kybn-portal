@@ -35,7 +35,13 @@ class Member extends Model
         'affiliation_type',
         'affiliation_name',
         'biodiversity_experience',
+        'education_level',
+        'preferred_communication',
+        'referral_source',
+        'motivation',
+        'background',
         'volunteer_areas',
+        'platforms_used',
         'county_id',
         'consent_given',
         'whatsapp_opt_in',
@@ -75,6 +81,7 @@ class Member extends Model
             'approved_at' => 'datetime',
             'consented_at' => 'datetime',
             'volunteer_areas' => 'array',
+            'platforms_used' => 'array',
         ];
     }
 

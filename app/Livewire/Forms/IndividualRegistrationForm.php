@@ -44,8 +44,21 @@ class IndividualRegistrationForm extends Form
 
     public ?string $biodiversity_experience = null;
 
+    public ?string $education_level = null;
+
+    public ?string $preferred_communication = null;
+
+    public ?string $referral_source = null;
+
+    public ?string $motivation = null;
+
+    public ?string $background = null;
+
     /** @var array<int, string> */
     public array $volunteer_areas = [];
+
+    /** @var array<int, string> */
+    public array $platforms_used = [];
 
     public ?string $guardian_name = null;
 
@@ -89,8 +102,15 @@ class IndividualRegistrationForm extends Form
             'interests' => ['nullable', 'array'],
             'interests.*' => ['exists:interests,id'],
             'biodiversity_experience' => ['nullable', new Enum(BiodiversityExperience::class)],
+            'education_level' => ['nullable', Rule::in(['primary', 'secondary', 'certificate', 'diploma', 'undergraduate', 'postgraduate', 'other'])],
+            'preferred_communication' => ['nullable', Rule::in(['whatsapp', 'email', 'phone', 'sms', 'other'])],
+            'referral_source' => ['nullable', Rule::in(['social_media', 'friend', 'university', 'event', 'organization', 'website', 'other'])],
+            'motivation' => ['nullable', 'string', 'max:5000'],
+            'background' => ['nullable', 'string', 'max:5000'],
             'volunteer_areas' => ['nullable', 'array', 'max:10'],
-            'volunteer_areas.*' => ['string', 'max:100'],
+            'volunteer_areas.*' => ['string', Rule::in(['Conservation', 'Research', 'Advocacy', 'Education'])],
+            'platforms_used' => ['nullable', 'array', 'max:10'],
+            'platforms_used.*' => ['string', Rule::in(['WhatsApp', 'Facebook', 'Instagram', 'X', 'TikTok', 'LinkedIn', 'Email', 'Other'])],
             'turnstile' => app()->environment('production') ? ['required', new Turnstile] : ['nullable'],
         ];
     }
@@ -101,9 +121,10 @@ class IndividualRegistrationForm extends Form
         $fields = match ($step) {
             1 => ['full_name', 'email', 'phone', 'date_of_birth', 'county_id', 'gender'],
             2 => ['affiliation_type', 'affiliation_name', 'interests', 'interests.*',
-                'biodiversity_experience', 'volunteer_areas', 'volunteer_areas.*'],
+                'education_level', 'biodiversity_experience', 'volunteer_areas', 'volunteer_areas.*',
+                'preferred_communication', 'platforms_used', 'platforms_used.*'],
             3 => ['guardian_name', 'guardian_phone', 'guardian_consent',
-                'consent_given', 'whatsapp_opt_in', 'turnstile'],
+                'referral_source', 'motivation', 'background', 'consent_given', 'whatsapp_opt_in', 'turnstile'],
             default => [],
         };
 

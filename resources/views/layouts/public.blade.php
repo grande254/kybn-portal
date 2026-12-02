@@ -19,8 +19,7 @@
                 <div class="absolute right-12 top-20 h-40 w-40 rounded-full bg-[#FBC02D]/20 blur-3xl"></div>
             </div>
             <a href="{{ route('home') }}" class="inline-flex w-fit items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm" aria-label="KYBN home">
-                <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-black text-[#278e61]">K</span>
-                <span class="text-sm font-bold tracking-[0.18em]">KYBN</span>
+                <img src="{{ asset('images/kybn-logo.png') }}" alt="KYBN Logo" class="h-10 w-auto object-contain">
             </a>
             <div class="max-w-xl py-12">
                 <p class="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-white/75">Kenyan Youth Biodiversity Network</p>
@@ -32,7 +31,7 @@
         </aside>
         <main class="flex min-h-screen flex-col bg-white">
             <div class="flex items-center justify-between border-b border-slate-100 px-4 py-4 md:hidden">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2 font-bold text-slate-800"><span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#4CAF50] to-[#0277BD] text-sm text-white">K</span>KYBN</a>
+                <a href="{{ route('home') }}" class="inline-flex items-center" aria-label="KYBN home"><img src="{{ asset('images/kybn-logo.png') }}" alt="KYBN Logo" class="h-10 w-auto object-contain"></a>
                 <a href="{{ route('privacy') }}" class="text-sm font-medium text-[#0277BD]">Privacy</a>
             </div>
             <div class="flex flex-1 items-center justify-center px-4 py-8 sm:px-8 md:px-10 lg:px-14">

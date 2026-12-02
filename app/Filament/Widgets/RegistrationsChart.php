@@ -11,7 +11,11 @@ use Filament\Widgets\ChartWidget;
 
 class RegistrationsChart extends ChartWidget
 {
+    protected static string $chartId = 'registrations-area-chart';
+
     protected int|string|array $columnSpan = '2';
+
+    protected ?string $pollingInterval = null;
 
     protected ?string $heading = 'Registrations (last 30 days)';
 
@@ -44,7 +48,7 @@ class RegistrationsChart extends ChartWidget
             'datasets' => [
                 [
                     'label' => 'Members',
-                    'data' => $days->map(fn (string $day): int => (int) ($members->get($day) ?? 0))->all(),
+                    'data' => $days->map(fn (string $day): int => (int) $members->get($day, 0))->all(),
                     'borderColor' => '#4CAF50',
                     'backgroundColor' => 'rgba(76, 175, 80, 0.16)',
                     'fill' => true,
@@ -52,7 +56,7 @@ class RegistrationsChart extends ChartWidget
                 ],
                 [
                     'label' => 'Organizations',
-                    'data' => $days->map(fn (string $day): int => (int) ($organizations->get($day) ?? 0))->all(),
+                    'data' => $days->map(fn (string $day): int => (int) $organizations->get($day, 0))->all(),
                     'borderColor' => '#0277BD',
                     'backgroundColor' => 'rgba(2, 119, 189, 0.14)',
                     'fill' => true,

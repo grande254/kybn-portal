@@ -65,7 +65,7 @@
         @elseif ($step === 2)
             <div>
                 <label for="affiliation_type" class="block text-sm font-medium">Affiliation type</label>
-                <select id="affiliation_type" wire:model="form.affiliation_type" class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
+                <select id="affiliation_type" wire:model="form.affiliation_type" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
                     <option value="">Select</option>
                     @foreach (\App\Enums\AffiliationType::cases() as $case)
                         <option value="{{ $case->value }}">{{ $case->label() }}</option>
@@ -75,41 +75,110 @@
             </div>
             <div>
                 <label for="affiliation_name" class="block text-sm font-medium">Organization / institution name</label>
-                <input id="affiliation_name" type="text" wire:model="form.affiliation_name" class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
+                <input id="affiliation_name" type="text" wire:model="form.affiliation_name" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
                 @error('form.affiliation_name') <p class="text-sm text-[#D32F2F]" role="alert">{{ $message }}</p> @enderror
             </div>
-            <fieldset>
-                <legend class="text-sm font-medium">Interests</legend>
-                @foreach ($interests as $interest)
-                    <label class="mt-1 flex items-center gap-2 text-sm">
-                        <input type="checkbox" value="{{ $interest->id }}" wire:model="form.interests">
-                        {{ $interest->name }}
-                    </label>
-                @endforeach
-            </fieldset>
+            <div>
+                <label for="education_level" class="block text-sm font-medium">Education level</label>
+                <select id="education_level" wire:model="form.education_level" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
+                    <option value="">Select your highest level</option>
+                    <option value="primary">Primary</option>
+                    <option value="secondary">Secondary</option>
+                    <option value="certificate">Certificate</option>
+                    <option value="diploma">Diploma</option>
+                    <option value="undergraduate">Undergraduate</option>
+                    <option value="postgraduate">Postgraduate</option>
+                    <option value="other">Other</option>
+                </select>
+                @error('form.education_level') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </div>
             <div>
                 <label for="experience" class="block text-sm font-medium">Biodiversity experience</label>
-                <select id="experience" wire:model="form.biodiversity_experience" class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
+                <select id="experience" wire:model="form.biodiversity_experience" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
                     <option value="">Select</option>
                     @foreach (\App\Enums\BiodiversityExperience::cases() as $case)
                         <option value="{{ $case->value }}">{{ $case->label() }}</option>
                     @endforeach
                 </select>
+                @error('form.biodiversity_experience') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
             </div>
-            <div>
-                <label for="volunteer_areas" class="block text-sm font-medium">Volunteer areas</label>
-                <select id="volunteer_areas" multiple wire:model="form.volunteer_areas" class="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
-                    @foreach (['Conservation', 'Research', 'Advocacy', 'Education'] as $area)
-                        <option value="{{ $area }}">{{ $area }}</option>
+            <fieldset>
+                <legend class="text-sm font-medium">Areas of interest</legend>
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                    @foreach ($interests as $interest)
+                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm text-slate-700 transition hover:border-[#4CAF50] hover:bg-green-50">
+                            <input type="checkbox" value="{{ $interest->id }}" wire:model="form.interests" class="rounded border-slate-300 text-[#4CAF50] focus:ring-[#4CAF50]">
+                            {{ $interest->name }}
+                        </label>
                     @endforeach
+                </div>
+                @error('form.interests') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </fieldset>
+            <fieldset>
+                <legend class="text-sm font-medium">Volunteer areas</legend>
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                    @foreach (['Conservation', 'Research', 'Advocacy', 'Education'] as $area)
+                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm text-slate-700 transition hover:border-[#4CAF50] hover:bg-green-50">
+                            <input type="checkbox" value="{{ $area }}" wire:model="form.volunteer_areas" class="rounded border-slate-300 text-[#4CAF50] focus:ring-[#4CAF50]">
+                            {{ $area }}
+                        </label>
+                    @endforeach
+                </div>
+                @error('form.volunteer_areas') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </fieldset>
+            <div>
+                <label for="preferred_communication" class="block text-sm font-medium">Preferred communication</label>
+                <select id="preferred_communication" wire:model="form.preferred_communication" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
+                    <option value="">Select a preferred method</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="email">Email</option>
+                    <option value="phone">Phone call</option>
+                    <option value="sms">SMS</option>
+                    <option value="other">Other</option>
                 </select>
-                @error('form.volunteer_areas') <p role="alert">{{ $message }}</p> @enderror
+                @error('form.preferred_communication') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
             </div>
+            <fieldset>
+                <legend class="text-sm font-medium">Platforms you use (optional)</legend>
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                    @foreach (['WhatsApp', 'Facebook', 'Instagram', 'X', 'TikTok', 'LinkedIn', 'Email', 'Other'] as $platform)
+                        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm text-slate-700 transition hover:border-[#4CAF50] hover:bg-green-50">
+                            <input type="checkbox" value="{{ $platform }}" wire:model="form.platforms_used" class="rounded border-slate-300 text-[#4CAF50] focus:ring-[#4CAF50]">
+                            {{ $platform }}
+                        </label>
+                    @endforeach
+                </div>
+                @error('form.platforms_used') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </fieldset>
             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
                 <button type="button" wire:click="previous" class="rounded-lg px-4 py-3 text-sm font-semibold text-gray-500 transition hover:text-gray-800">Back</button>
                 <button type="button" wire:click="next" class="w-full rounded-lg bg-[#4CAF50] py-3 font-semibold text-white shadow-md transition-all hover:bg-green-600 sm:w-auto sm:px-8">Continue</button>
             </div>
         @else
+            <div>
+                <label for="referral_source" class="block text-sm font-medium">How did you hear about us?</label>
+                <select id="referral_source" wire:model="form.referral_source" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]">
+                    <option value="">Select an option</option>
+                    <option value="social_media">Social media</option>
+                    <option value="friend">Friend or colleague</option>
+                    <option value="university">University or school</option>
+                    <option value="event">Event or workshop</option>
+                    <option value="organization">Another organization</option>
+                    <option value="website">Website</option>
+                    <option value="other">Other</option>
+                </select>
+                @error('form.referral_source') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="motivation" class="block text-sm font-medium">What motivates you to join?</label>
+                <textarea id="motivation" rows="4" wire:model="form.motivation" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]"></textarea>
+                @error('form.motivation') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </div>
+            <div>
+                <label for="background" class="block text-sm font-medium">Tell us about your background</label>
+                <textarea id="background" rows="4" wire:model="form.background" class="mt-1.5 w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-[#4CAF50] focus:border-[#4CAF50]"></textarea>
+                @error('form.background') <p class="mt-1 text-sm text-red-500" role="alert">{{ $message }}</p> @enderror
+            </div>
             @if ($form->calculateCategory()?->value === 'junior')
                 <fieldset class="space-y-3 rounded border border-[#FBC02D] p-4">
                     <legend class="px-1 text-sm font-medium text-[#FBC02D]">Guardian consent (required for juniors)</legend>

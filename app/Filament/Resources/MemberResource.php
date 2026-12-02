@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources;
 
+use App\Enums\BiodiversityExperience;
 use App\Enums\Gender;
 use App\Enums\MembershipCategory;
 use App\Enums\MemberStatus;
@@ -69,6 +70,20 @@ class MemberResource extends Resource
                     ->formatStateUsing(fn ($state): string => $state ? 'Yes' : 'No')
                     ->disabled(),
             ]),
+            Section::make('Additional Survey Data')->schema([
+                TextInput::make('education_level')->disabled(),
+                TextInput::make('biodiversity_experience')->disabled(),
+                TextInput::make('preferred_communication')->disabled(),
+                TextInput::make('referral_source')->disabled(),
+                Textarea::make('motivation')->rows(4)->disabled(),
+                Textarea::make('background')->rows(4)->disabled(),
+                Textarea::make('volunteer_areas')
+                    ->formatStateUsing(fn ($state): string => is_array($state) ? implode(', ', $state) : (string) ($state ?? ''))
+                    ->disabled(),
+                Textarea::make('platforms_used')
+                    ->formatStateUsing(fn ($state): string => is_array($state) ? implode(', ', $state) : (string) ($state ?? ''))
+                    ->disabled(),
+            ]),
             Section::make('Administration')->schema([
                 Textarea::make('admin_notes')->label('Admin notes')->rows(4),
                 TextInput::make('rejection_reason')->disabled(),
@@ -97,6 +112,18 @@ class MemberResource extends Resource
                 TextEntry::make('consent_given')->label('Consent given'),
                 TextEntry::make('admin_notes')->label('Admin notes'),
                 TextEntry::make('rejection_reason'),
+            ]),
+            Section::make('Additional Survey Data')->schema([
+                TextEntry::make('education_level'),
+                TextEntry::make('biodiversity_experience'),
+                TextEntry::make('preferred_communication'),
+                TextEntry::make('referral_source'),
+                TextEntry::make('motivation')->columnSpanFull(),
+                TextEntry::make('background')->columnSpanFull(),
+                TextEntry::make('volunteer_areas')
+                    ->formatStateUsing(fn ($state): string => is_array($state) ? implode(', ', $state) : (string) ($state ?? '')),
+                TextEntry::make('platforms_used')
+                    ->formatStateUsing(fn ($state): string => is_array($state) ? implode(', ', $state) : (string) ($state ?? '')),
             ]),
             Section::make('Activity log')->schema([
                 RepeatableEntry::make('activities')
@@ -157,6 +184,20 @@ class MemberResource extends Resource
                 SelectFilter::make('membership_category')
                     ->options(collect(MembershipCategory::cases())->mapWithKeys(
                         fn (MembershipCategory $category): array => [$category->value => $category->label()],
+                    )->all()),
+                SelectFilter::make('education_level')
+                    ->options([
+                        'primary' => 'Primary',
+                        'secondary' => 'Secondary',
+                        'certificate' => 'Certificate',
+                        'diploma' => 'Diploma',
+                        'undergraduate' => 'Undergraduate',
+                        'postgraduate' => 'Postgraduate',
+                        'other' => 'Other',
+                    ]),
+                SelectFilter::make('biodiversity_experience')
+                    ->options(collect(BiodiversityExperience::cases())->mapWithKeys(
+                        fn (BiodiversityExperience $experience): array => [$experience->value => $experience->label()],
                     )->all()),
                 Filter::make('created_at')
                     ->label('Registered between')
